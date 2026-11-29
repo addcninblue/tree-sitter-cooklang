@@ -56,6 +56,23 @@
         }
       ]
     },
+    "_alphabetic": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "PATTERN",
+          "value": "\\p{L}"
+        },
+        {
+          "type": "PATTERN",
+          "value": "\\p{M}"
+        },
+        {
+          "type": "STRING",
+          "value": "-"
+        }
+      ]
+    },
     "metadata": {
       "type": "SEQ",
       "members": [
@@ -622,23 +639,6 @@
     "_zero": {
       "type": "STRING",
       "value": "0"
-    },
-    "_alphabetic": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "PATTERN",
-          "value": "\\p{L}"
-        },
-        {
-          "type": "PATTERN",
-          "value": "\\p{M}"
-        },
-        {
-          "type": "STRING",
-          "value": "-"
-        }
-      ]
     },
     "_whitespace": {
       "type": "CHOICE",

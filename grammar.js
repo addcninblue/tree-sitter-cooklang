@@ -34,6 +34,8 @@ export default grammar({
       $.block_comment,
     ),
 
+    _alphabetic:        $ => choice(/\p{L}/, /\p{M}/, "-"), // NOTE: "-" is not in the official grammar.
+
     metadata:           $ => seq(">>", $._word, ":", $._whitespace, choice($._text_item, $._number, $.amount)),
     step:               $ => repeat1(prec.left(PREC.step, choice($._text_item, $.ingredient, $.cookware, $.timer))),
     comment:            $ => seq("-", "-", /.*/),
@@ -62,7 +64,6 @@ export default grammar({
     _non_zero_digit:    $ => /[1-9]/,
     _zero:              $ => "0",
 
-    _alphabetic:        $ => choice(/\p{L}/, /\p{M}/, "-"), // NOTE: "-" is not in the official grammar.
     _whitespace:        $ => choice(/\p{Zs}/, /\u0009/),
     _punctuation:       $ => choice(/\p{P}/),
     _unreserved_symbol: $ => choice(/\p{S}/), // TODO: remove bad symbol
