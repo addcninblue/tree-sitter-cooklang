@@ -32,18 +32,6 @@
               "type": "BLANK"
             }
           ]
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "PATTERN",
-              "value": "\\u0000"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
         }
       ]
     },

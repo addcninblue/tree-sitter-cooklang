@@ -25,7 +25,6 @@ export default grammar({
     recipe: $ => seq(
       repeat(seq($._line, $._newline)),
       optional($._line),
-      optional(/\u0000/), // Strange EOF thing
     ),
 
     _line: $ => choice(
