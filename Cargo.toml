@@ -1,21 +1,27 @@
 [package]
-name = "tree-sitter-cooklang"
+authors = [ "Addison Chan" ]
+autoexamples = false
+categories = [ "parser-implementations", "parsing", "text-editors" ]
 description = "Cooklang grammar for tree-sitter"
-version = "0.0.1"
-keywords = ["incremental", "parsing", "cooklang"]
-categories = ["parsing", "text-editors"]
-repository = "https://github.com/addcninblue/tree-sitter-cooklang"
-edition = "2021"
+edition = "2024"
+keywords = [ "incremental", "parsing", "tree-sitter", "cooklang" ]
 license = "MIT"
+name = "tree-sitter-cooklang"
+readme = "README.md"
+repository = "https://github.com/addcninblue/tree-sitter-cooklang"
+version = "1.0.0"
 
 build = "bindings/rust/build.rs"
-include = ["bindings/rust/*", "grammar.js", "queries/*", "src/*"]
+include = [ "bindings/rust/*", "grammar.js", "queries/*", "src/*", "tree-sitter.json", "/LICENSE" ]
 
 [lib]
 path = "bindings/rust/lib.rs"
 
 [dependencies]
-tree-sitter = "~0.20.10"
+tree-sitter-language = "0.1"
 
 [build-dependencies]
-cc = "1.0"
+cc = "1.2"
+
+[dev-dependencies]
+tree-sitter = "0.27.2"

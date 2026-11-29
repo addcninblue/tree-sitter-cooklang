@@ -6,7 +6,7 @@ const PREC = {
   quantity: 11,
 }
 
-module.exports = grammar({
+export default grammar({
   name: 'cooklang',
 
   externals: $ => [
