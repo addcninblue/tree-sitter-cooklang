@@ -6,7 +6,7 @@ const PREC = {
   quantity: 11,
 }
 
-module.exports = grammar({
+export default grammar({
   name: 'cooklang',
 
   externals: $ => [
@@ -25,7 +25,6 @@ module.exports = grammar({
     recipe: $ => seq(
       repeat(seq($._line, $._newline)),
       optional($._line),
-      optional(/\u0000/), // Strange EOF thing
     ),
 
     _line: $ => choice(
@@ -34,6 +33,8 @@ module.exports = grammar({
       $.comment,
       $.block_comment,
     ),
+
+    _alphabetic:        $ => choice(/\p{L}/, /\p{M}/, "-"), // NOTE: "-" is not in the official grammar.
 
     metadata:           $ => seq(">>", $._word, ":", $._whitespace, choice($._text_item, $._number, $.amount)),
     step:               $ => repeat1(prec.left(PREC.step, choice($._text_item, $.ingredient, $.cookware, $.timer))),
@@ -63,7 +64,6 @@ module.exports = grammar({
     _non_zero_digit:    $ => /[1-9]/,
     _zero:              $ => "0",
 
-    _alphabetic:        $ => choice(/\p{L}/, /\p{M}/, "-"), // NOTE: "-" is not in the official grammar.
     _whitespace:        $ => choice(/\p{Zs}/, /\u0009/),
     _punctuation:       $ => choice(/\p{P}/),
     _unreserved_symbol: $ => choice(/\p{S}/), // TODO: remove bad symbol

@@ -1,4 +1,5 @@
 {
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/grammar.schema.json",
   "name": "cooklang",
   "rules": {
     "recipe": {
@@ -31,18 +32,6 @@
               "type": "BLANK"
             }
           ]
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "PATTERN",
-              "value": "\\u0000"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
         }
       ]
     },
@@ -64,6 +53,23 @@
         {
           "type": "SYMBOL",
           "name": "block_comment"
+        }
+      ]
+    },
+    "_alphabetic": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "PATTERN",
+          "value": "\\p{L}"
+        },
+        {
+          "type": "PATTERN",
+          "value": "\\p{M}"
+        },
+        {
+          "type": "STRING",
+          "value": "-"
         }
       ]
     },
@@ -634,23 +640,6 @@
       "type": "STRING",
       "value": "0"
     },
-    "_alphabetic": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "PATTERN",
-          "value": "\\p{L}"
-        },
-        {
-          "type": "PATTERN",
-          "value": "\\p{M}"
-        },
-        {
-          "type": "STRING",
-          "value": "-"
-        }
-      ]
-    },
     "_whitespace": {
       "type": "CHOICE",
       "members": [
@@ -728,5 +717,6 @@
     }
   ],
   "inline": [],
-  "supertypes": []
+  "supertypes": [],
+  "reserved": {}
 }

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "cooklang",
+      "camelcase": "Cooklang",
+      "scope": "source.cook",
+      "path": ".",
+      "file-types": [
+        "cook"
+      ],
+      "injection-regex": "cook"
+    }
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "license": "MIT",
+    "description": "Cooklang grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Addison Chan"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/addcninblue/tree-sitter-cooklang"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "java": false,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true,
+    "zig": false
+  }
+}
